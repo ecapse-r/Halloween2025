@@ -33,18 +33,20 @@ void setup() {
   digitalWrite(EYEL, HIGH);
   digitalWrite(LIGHT11, HIGH);
   digitalWrite(LIGHT12, HIGH); 
+  digitalWrite(LIGHT21, HIGH);  
+  digitalWrite(LIGHT22, HIGH);
+  digitalWrite(LIGHT23, HIGH);  
+  digitalWrite(LIGHT24, HIGH);
   delay(100); 
   digitalWrite(EYER, LOW);  
   digitalWrite(EYEL, LOW);
   digitalWrite(LIGHT11, LOW);
-  digitalWrite(LIGHT12, LOW);                      // wait for 0.1 sec
-  //digitalWrite(18, LOW);   // turn the LED off by making the voltage LOW
-  
+  digitalWrite(LIGHT12, LOW); 
+  digitalWrite(LIGHT21, LOW);  
+  digitalWrite(LIGHT22, LOW);
+  digitalWrite(LIGHT23, LOW);  
+  digitalWrite(LIGHT24, LOW);
 
-
-  // Configure ADC pin for battery monitoring (11dB attenuation allows up to 3.9V)
-  // Redundant with esp32-c3, its already 11dB attenuation by default
-  // analogSetPinAttenuation(BATTERY_PIN, ADC_11db);
 
   
    Serial.println("Program started");
@@ -53,30 +55,12 @@ void setup() {
 void loop() {
   //LIGHTS
 
-  for (int i=0; i<5; i++){
     digitalWrite(LIGHT11, HIGH);
     digitalWrite(LIGHT12, HIGH); 
     digitalWrite(LIGHT21, HIGH);  
     digitalWrite(LIGHT22, HIGH);
     digitalWrite(LIGHT23, HIGH);  
     digitalWrite(LIGHT24, HIGH);
-    delay(100);
-    digitalWrite(LIGHT11, LOW);
-    digitalWrite(LIGHT12, LOW); 
-    digitalWrite(LIGHT21, LOW);  
-    digitalWrite(LIGHT22, LOW);
-    digitalWrite(LIGHT23, LOW);  
-    digitalWrite(LIGHT24, LOW);
-    delay(100); 
-  }
-  
-    digitalWrite(LIGHT11, HIGH);
-    digitalWrite(LIGHT12, HIGH); 
-    digitalWrite(LIGHT21, HIGH);  
-    digitalWrite(LIGHT22, HIGH);
-    digitalWrite(LIGHT23, HIGH);  
-    digitalWrite(LIGHT24, HIGH);
-
 
   // EYEs
   for (int i=0; i<10; i++){
@@ -107,22 +91,4 @@ void loop() {
   delay(2000);
 
 
-    digitalWrite(LIGHT11, LOW);
-    digitalWrite(LIGHT12, LOW); 
-    digitalWrite(LIGHT21, LOW);  
-    digitalWrite(LIGHT22, LOW);
-    digitalWrite(LIGHT23, LOW);  
-    digitalWrite(LIGHT24, LOW);
-
-    delay(4000);
-
-    digitalWrite(EYER, LOW);  
-    digitalWrite(EYEL, LOW);
-
-    delay(4000);
-  // put your main code here, to run repeatedly:
-  //digitalWrite(18, HIGH);  // turn the LED on (HIGH is the voltage level)
-  //delay(100);                      // wait for 0.1 sec
-  //digitalWrite(18, LOW);
-  //delay(900);
 }
